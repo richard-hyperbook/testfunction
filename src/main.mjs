@@ -23,11 +23,12 @@ const config = {
   sampleRateHertz: sampleRateHertz,
   languageCode: languageCode,
 };
+/*
 console.log('(ST21)');
 const audio = {
   content: fs.readFileSync(filename).toString('base64'),
 };
-/*
+
 const request = {
   config: config,
   audio: audio,
