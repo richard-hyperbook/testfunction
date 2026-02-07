@@ -39,19 +39,20 @@ const [response] = await client.recognize(request);
 const transcription = response.results
   .map(result => result.alternatives[0].transcript)
   .join('\n');
-log('Transcription: ', transcription);
+console.log('Transcription: ', transcription);
 }
-
+ console.log('(ST1)');
 // This Appwrite function will be executed every time your function is triggered
 export default async ({ req, res, log, error }) => {
   // You can use the Appwrite SDK to interact with other services
   // For this example, we're using the Users service
+   console.log('(ST2)');
   const client = new Client()
     .setEndpoint(process.env.APPWRITE_FUNCTION_API_ENDPOINT)
     .setProject(process.env.APPWRITE_FUNCTION_PROJECT_ID)
     .setKey(req.headers['x-appwrite-key'] ?? '');
   const users = new Users(client);
-
+ console.log('(ST3)');
   try {
     const response = await users.list();
     // Log messages and errors to the Appwrite Console
@@ -61,9 +62,9 @@ export default async ({ req, res, log, error }) => {
     error("Could not list users: " + err.message);
   }
 
-  log('(ST1)');
+  console.log('(ST4)');
   speechlocal();
-  log('(ST2)');
+  console.log('(ST5)');
 
 
   // The req object contains the request data
