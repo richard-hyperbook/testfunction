@@ -1,8 +1,11 @@
 import { Client, Users } from 'node-appwrite';
 
 // Imports the Google Cloud client library
-const fs = require('fs');
-const speech = require('@google-cloud/speech');
+// const fs = require('fs');
+// const speech = require('@google-cloud/speech');
+
+import fs from 'fs';
+import speech from '@google-cloud/speech';
 
 // Creates a client
 
