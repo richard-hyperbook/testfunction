@@ -63,7 +63,7 @@ export default async ({ req, res, log, error }) => {
   }
 
   console.log('(ST4)');
-  speechlocal();
+  // speechlocal();
   console.log('(ST5)');
 
 
