@@ -3,10 +3,10 @@ import { Client, Users } from 'node-appwrite';
 // Imports the Google Cloud client library
 // const fs = require('fs');
 // const speech = require('@google-cloud/speech');
-/*
+
 import fs from 'fs';
 import speech from '@google-cloud/speech';
-
+/*
 // Creates a client
 
 async function  speechlocal () {
@@ -67,7 +67,7 @@ export default async ({ req, res, log, error }) => {
   }
 
   console.log('(ST4)');
-  // speechlocal();
+  speechlocal();
   console.log('(ST5)');
 
 
