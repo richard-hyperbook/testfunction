@@ -17,7 +17,7 @@ const filename = 'xmas1.mp3';
 const encoding = 'MP3';
 const sampleRateHertz = 8000;
 const languageCode = 'en-GB';
-
+/*
 const config = {
   encoding: encoding,
   sampleRateHertz: sampleRateHertz,
@@ -38,6 +38,7 @@ const transcription = response.results
   .map(result => result.alternatives[0].transcript)
   .join('\n');
 console.log('Transcription: ', transcription);
+*/
 }
 
 //  log('(ST1)');
