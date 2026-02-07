@@ -6,7 +6,7 @@ import { Client, Users } from 'node-appwrite';
 
 import fs from 'fs';
 import speech from '@google-cloud/speech';
-/*
+
 // Creates a client
 
 async function  speechlocal () {
@@ -39,11 +39,11 @@ const transcription = response.results
   .join('\n');
 console.log('Transcription: ', transcription);
 }
-*/
+
 //  log('(ST1)');
-async function  speechlocal () {
-console.log('(ST10)');
-}
+// async function  speechlocal () {
+// console.log('(ST10)');
+// }
 
  console.log('(ST1C)');
 // This Appwrite function will be executed every time your function is triggered
