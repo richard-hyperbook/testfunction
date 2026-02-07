@@ -41,6 +41,10 @@ console.log('Transcription: ', transcription);
 }
 */
 //  log('(ST1)');
+async function  speechlocal () {
+console.log('(ST10)');
+}
+
  console.log('(ST1C)');
 // This Appwrite function will be executed every time your function is triggered
 export default async ({ req, res, log, error }) => {
