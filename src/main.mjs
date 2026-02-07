@@ -1,4 +1,4 @@
-import { Client, Users } from 'node-appwrite';
+import { Client, Users, Storage } from 'node-appwrite';
 
 // Imports the Google Cloud client library
 // const fs = require('fs');
@@ -6,11 +6,12 @@ import { Client, Users } from 'node-appwrite';
 
 import fs from 'fs';
 import speech from '@google-cloud/speech';
+const client = new speech.SpeechClient();
+const storage = new Storage(client);
 
 // Creates a client
 
 async function  speechlocal () {
-const client = new speech.SpeechClient();
 
 console.log('(ST20)');
 const filename = 'xmas1.mp3';
@@ -24,7 +25,6 @@ const config = {
   languageCode: languageCode,
 };
 
-const storage = new sdk.Storage(client);
 
 const audio = await storage.getFile({
     bucketId: '69874b0a001ba4dd729c',
