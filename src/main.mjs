@@ -3,7 +3,7 @@ import { Client, Users } from 'node-appwrite';
 // Imports the Google Cloud client library
 // const fs = require('fs');
 // const speech = require('@google-cloud/speech');
-
+/*
 import fs from 'fs';
 import speech from '@google-cloud/speech';
 
@@ -12,10 +12,8 @@ import speech from '@google-cloud/speech';
 async function  speechlocal () {
 const client = new speech.SpeechClient();
 
-/**
- * TODO(developer): Uncomment the following lines before running the sample.
- */
-const filename = 'c:\\node\\xmas1.mp3';
+
+const filename = 'xmas1.mp3';
 const encoding = 'MP3';
 const sampleRateHertz = 8000;
 const languageCode = 'en-GB';
@@ -41,7 +39,9 @@ const transcription = response.results
   .join('\n');
 console.log('Transcription: ', transcription);
 }
- console.log('(ST1)');
+*/
+//  log('(ST1)');
+ console.log('(ST1C)');
 // This Appwrite function will be executed every time your function is triggered
 export default async ({ req, res, log, error }) => {
   // You can use the Appwrite SDK to interact with other services
