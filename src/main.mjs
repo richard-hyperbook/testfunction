@@ -12,21 +12,22 @@ import speech from '@google-cloud/speech';
 async function  speechlocal () {
 const client = new speech.SpeechClient();
 
-
+console.log('(ST20)');
 const filename = 'xmas1.mp3';
 const encoding = 'MP3';
 const sampleRateHertz = 8000;
 const languageCode = 'en-GB';
-/*
+
 const config = {
   encoding: encoding,
   sampleRateHertz: sampleRateHertz,
   languageCode: languageCode,
 };
+console.log('(ST21)');
 const audio = {
   content: fs.readFileSync(filename).toString('base64'),
 };
-
+/*
 const request = {
   config: config,
   audio: audio,
