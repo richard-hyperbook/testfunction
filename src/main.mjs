@@ -1,5 +1,44 @@
 import { Client, Users } from 'node-appwrite';
 
+// Imports the Google Cloud client library
+const fs = require('fs');
+const speech = require('@google-cloud/speech');
+
+// Creates a client
+
+async function  speechlocal () {
+const client = new speech.SpeechClient();
+
+/**
+ * TODO(developer): Uncomment the following lines before running the sample.
+ */
+const filename = 'c:\\node\\xmas1.mp3';
+const encoding = 'MP3';
+const sampleRateHertz = 8000;
+const languageCode = 'en-GB';
+
+const config = {
+  encoding: encoding,
+  sampleRateHertz: sampleRateHertz,
+  languageCode: languageCode,
+};
+const audio = {
+  content: fs.readFileSync(filename).toString('base64'),
+};
+
+const request = {
+  config: config,
+  audio: audio,
+};
+
+// Detects speech in the audio file
+const [response] = await client.recognize(request);
+const transcription = response.results
+  .map(result => result.alternatives[0].transcript)
+  .join('\n');
+log('Transcription: ', transcription);
+}
+
 // This Appwrite function will be executed every time your function is triggered
 export default async ({ req, res, log, error }) => {
   // You can use the Appwrite SDK to interact with other services
@@ -18,6 +57,11 @@ export default async ({ req, res, log, error }) => {
   } catch(err) {
     error("Could not list users: " + err.message);
   }
+
+  log('(ST1)');
+  speechlocal();
+  log('(ST2)');
+
 
   // The req object contains the request data
   if (req.path === "/ping") {
