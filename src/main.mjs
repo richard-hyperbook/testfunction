@@ -7,9 +7,12 @@ import { Client, Users, Storage } from 'node-appwrite';
 import fs from 'fs';
 import speech from '@google-cloud/speech';
 const client = new speech.SpeechClient();
-const storage = new Storage(client);
+const appwriteClient = new sdk.Client()
+    .setEndpoint('https://fra.cloud.appwrite.io/v1') // Your API Endpoint
+    .setProject('696ddda6001b28f2352e') // Your project ID
+    .setSession(''); // The user session to authenticate with
 
-// Creates a client
+const storage = new sdk.Storage(appwriteClient);
 
 async function  speechlocal () {
 
@@ -26,10 +29,11 @@ const config = {
 };
 
 
-//const audio = await storage.getFile({
-//    bucketId: '69874b0a001ba4dd729c',
-//    fileId: '69874b28000b9953b96a'
-//});
+const audio = await storage.getFile({
+    bucketId: '69874b0a001ba4dd729c',
+    fileId: '69874b28000b9953b96a'
+});
+
 
 
 console.log('(ST21)');
