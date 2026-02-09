@@ -34,17 +34,17 @@ console.log('(ST5)');
 var speechResponse;
 try{
 [speechResponse] = await client.recognize(speechRequest);
-} catch (error) {
-  console.log('(ST20)');
-  console.log(error);
-}
+
  const transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
    .join('\n');
   console.log('(ST6)');
  console.log('Transcription: ', transcription);
 console.log('(ST7)');
-
+} catch (error) {
+  console.log('(ST20)');
+  console.log(error);
+}
 
   // The req object contains the request data
   if (req.path === "/ping") {
