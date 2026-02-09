@@ -31,12 +31,12 @@ const speechRequest = {
   audio: audio,
 };
 console.log('(ST5)');
-const [speechResponse] = await client.recognize(speechRequest);
-const transcription = speechResponse.results
-  .map(result => result.alternatives[0].transcript)
-  .join('\n');
+// const [speechResponse] = await client.recognize(speechRequest);
+// const transcription = speechResponse.results
+  // .map(result => result.alternatives[0].transcript)
+  // .join('\n');
   console.log('(ST6)');
-console.log('Transcription: ', transcription);
+// console.log('Transcription: ', transcription);
 console.log('(ST7)');
 
 
