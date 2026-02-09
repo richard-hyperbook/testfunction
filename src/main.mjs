@@ -51,7 +51,7 @@ console.log('(ST7)');
     motto: "Build like a team of hundreds_",
     learn: "https://appwrite.io/docs",
     connect: "https://appwrite.io/discord",
-    getInspired: transcription,
+    //getInspired: transcription,
   });
 };
 
