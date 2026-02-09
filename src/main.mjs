@@ -7,7 +7,7 @@ import { Client, Users, Storage } from 'node-appwrite';
 import fs from 'fs';
 import speech from '@google-cloud/speech';
 const client = new speech.SpeechClient();
-const appwriteClient = new sdk.Client()
+const appwriteClient = new Client()
     .setEndpoint('https://fra.cloud.appwrite.io/v1') // Your API Endpoint
     .setProject('696ddda6001b28f2352e') // Your project ID
     .setSession(''); // The user session to authenticate with
