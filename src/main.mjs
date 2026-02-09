@@ -12,7 +12,7 @@ const appwriteClient = new Client()
     .setProject('696ddda6001b28f2352e') // Your project ID
     .setSession(''); // The user session to authenticate with
 
-const storage = new sdk.Storage(appwriteClient);
+const storage = new Storage(appwriteClient);
 
 async function  speechlocal () {
 
