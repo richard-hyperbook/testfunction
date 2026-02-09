@@ -24,7 +24,7 @@ const config = {
   encoding: encoding,
   sampleRateHertz: sampleRateHertz,
   languageCode: languageCode,
-};
+};``
 console.log('(ST4)');
 const speechRequest = {
   config: config,
@@ -32,11 +32,11 @@ const speechRequest = {
 };
 console.log('(ST5)');
 const [speechResponse] = await client.recognize(speechRequest);
-// const transcription = speechResponse.results
-  // .map(result => result.alternatives[0].transcript)
-  // .join('\n');
+ const transcription = speechResponse.results
+   .map(result => result.alternatives[0].transcript)
+   .join('\n');
   console.log('(ST6)');
-// console.log('Transcription: ', transcription);
+ console.log('Transcription: ', transcription);
 console.log('(ST7)');
 
 
