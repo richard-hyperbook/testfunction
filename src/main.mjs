@@ -8,7 +8,8 @@ const client = new speech.SpeechClient();
 const appwriteClient = new Client()
 .setEndpoint('https://fra.cloud.appwrite.io/v1')
     .setProject('696ddda6001b28f2352e')
-    .setKey(req.headers['x-appwrite-key'] ?? '');
+    //.setKey(req.headers['x-appwrite-key'] ?? ''
+           );
 const storage = new Storage(appwriteClient);
 console.log('(ST2)');
 const audio = await storage.getFile({
