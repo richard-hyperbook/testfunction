@@ -2,7 +2,7 @@ import { Client, Users, Storage } from 'node-appwrite';
 import fs from 'fs';
 import speech from '@google-cloud/speech';
  console.log('(ST0)');
-// export default async ({ req, res, log, error }) => {
+export default async ({ req, res, log, error }) => {
 console.log('(ST1)');
 const client = new speech.SpeechClient();
 const appwriteClient = new Client()
@@ -39,7 +39,7 @@ const transcription = speechResponse.results
 console.log('Transcription: ', transcription);
 console.log('(ST7)');
 
-/*
+
   // The req object contains the request data
   if (req.path === "/ping") {
     // Use res object to respond with text(), json(), or binary()
@@ -54,4 +54,4 @@ console.log('(ST7)');
     getInspired: transcription,
   });
 };
-*/
+
