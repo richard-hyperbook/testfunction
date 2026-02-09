@@ -6,8 +6,8 @@ import speech from '@google-cloud/speech';
 console.log('(ST1)');
 const client = new speech.SpeechClient();
 const appwriteClient = new Client()
-.setEndpoint(process.env.APPWRITE_FUNCTION_API_ENDPOINT)
-    .setProject(process.env.APPWRITE_FUNCTION_PROJECT_ID)
+.setEndpoint('https://fra.cloud.appwrite.io/v1')
+    .setProject('696ddda6001b28f2352e')
     .setKey(req.headers['x-appwrite-key'] ?? '');
 const storage = new Storage(appwriteClient);
 console.log('(ST2)');
