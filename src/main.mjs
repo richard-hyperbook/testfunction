@@ -26,10 +26,10 @@ const config = {
 };
 
 
-const audio = await storage.getFile({
-    bucketId: '69874b0a001ba4dd729c',
-    fileId: '69874b28000b9953b96a'
-});
+//const audio = await storage.getFile({
+//    bucketId: '69874b0a001ba4dd729c',
+//    fileId: '69874b28000b9953b96a'
+//});
 
 
 console.log('(ST21)');
