@@ -1,29 +1,7 @@
 import { Client, Users, Storage } from 'node-appwrite';
 import fs from 'fs';
 import speech from '@google-cloud/speech';
-
-async function  speechlocal () {
-
-
-
-
-
-
-console.log('(ST21)');
-console.log(audio);
-/*
-const audio = {
-  content: fs.readFileSync(filename).toString('base64'),
-};
-
-
-
-//  log('(ST1)');
-// async function  speechlocal () {
-// console.log('(ST10)');
-// }
-
- console.log('(ST1C)');
+ console.log('(ST0)');
 export default async ({ req, res, log, error }) => {
 console.log('(ST1)');
 const client = new speech.SpeechClient();
