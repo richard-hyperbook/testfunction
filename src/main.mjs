@@ -31,8 +31,9 @@ const speechRequest = {
   audio: audio,
 };
 console.log('(ST5)');
+var speechResponse;
 try{
-const [speechResponse] = await client.recognize(speechRequest);
+[speechResponse] = await client.recognize(speechRequest);
 } catch (error) {
   console.log('(ST20)');
   console.log(error);
