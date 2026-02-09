@@ -37,7 +37,7 @@ const audio = await storage.getFile({
 
 
 console.log('(ST21)');
-// console.log(audio);
+console.log(audio);
 /*
 const audio = {
   content: fs.readFileSync(filename).toString('base64'),
