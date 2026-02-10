@@ -1,7 +1,7 @@
 import { Client, Users, Storage } from 'node-appwrite';
 import fs from 'fs';
 import speech from '@google-cloud/speech';
-process.env.GOOGLE_APPLICATION_CREDENTIALS = 'application_default_credentials.json';
+//process.env.GOOGLE_APPLICATION_CREDENTIALS = 'application_default_credentials.json';
  console.log('(ST0)');
 //export default async ({ req, res, log, error }) => {
 console.log('(ST1)');
