@@ -27,7 +27,7 @@ const languageCode = 'en-US';
       parent,
     };
 
-    const iterable = client.listRecognizersAsync(request);
+    const iterable = client.listRecognizers(request);
     for await (const response of iterable) {
         console.log(response);
     }
