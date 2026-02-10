@@ -3,7 +3,7 @@ import fs from 'fs';
 import speech from '@google-cloud/speech';
 process.env.GOOGLE_APPLICATION_CREDENTIALS = 'application_default_credentials.json';
  console.log('(ST0)');
-export default async ({ req, res, log, error }) => {
+//export default async ({ req, res, log, error }) => {
 console.log('(ST1)');
 const client = new speech.SpeechClient();
 const appwriteClient = new Client()
@@ -51,7 +51,7 @@ console.log('(ST7)');
   if (req.path === "/ping") {
     return res.text("Pong");
   }
-
+/*
   return res.json({
     motto: "Build like a team of hundreds_",
     learn: "https://appwrite.io/docs",
@@ -59,4 +59,4 @@ console.log('(ST7)');
     getInspired: transcription,
   });
 };
-
+*/
