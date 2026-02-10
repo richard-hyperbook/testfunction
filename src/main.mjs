@@ -40,7 +40,7 @@ try{
       name,
     };
   }
-
+var request;
  
  const response = await client.getConfig(request);
     console.log(response);
