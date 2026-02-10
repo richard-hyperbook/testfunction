@@ -27,7 +27,7 @@ const languageCode = 'en-US';
       parent,
     };
 
-    const iterable = speechClient.listRecognizersAsync(request);
+    const iterable = client.listRecognizersAsync(request);
     for await (const response of iterable) {
         console.log(response);
     }
