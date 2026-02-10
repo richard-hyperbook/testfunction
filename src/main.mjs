@@ -33,7 +33,7 @@ const speechRequest = {
 console.log('(ST5)');
 var speechResponse;
 try{
-//[speechResponse] = await client.recognize(speechRequest);
+[speechResponse] = await client.recognize(speechRequest);
 
  const transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
