@@ -22,6 +22,7 @@ console.log('(ST3B)')
 const encoding = 'MPEG';
 const sampleRateHertz = 8000;
 const languageCode = 'en-US';
+/*
  const parent = 'projects/nodal-listener-486609-k4/locations/global/recognizers/_';
  const request = {
       parent,
@@ -32,7 +33,7 @@ const languageCode = 'en-US';
         console.log(response);
     }
 
-
+*/
 console.log('(ST3C)')
 const config = {
   encoding: encoding,
