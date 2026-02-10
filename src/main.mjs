@@ -22,6 +22,18 @@ console.log('(ST3B)')
 const encoding = 'FLAC';
 const sampleRateHertz = 8000;
 const languageCode = 'en-US';
+ const parent = 'projects/nodal-listener-486609-k4/locations/global/recognizers/_';
+ const request = {
+      parent,
+    };
+
+    const iterable = speechClient.listRecognizersAsync(request);
+    for await (const response of iterable) {
+        console.log(response);
+    }
+
+
+console.log('(ST3C)')
 const config = {
   encoding: encoding,
   sampleRateHertz: sampleRateHertz,
