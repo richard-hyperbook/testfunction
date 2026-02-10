@@ -31,9 +31,9 @@ const speechRequest = {
   audio: audio,
 };
 console.log('(ST5)');
-var speechResponse;
+
 try{
-speechResponse = await client.recognize(speechRequest);
+const [speechResponse] = await client.recognize(speechRequest);
 
  const transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
