@@ -18,7 +18,7 @@ const audio = await storage.getFile({
 });
 console.log('(ST3A)');
 console.log(audio);
- const audioBytes = audio.toString('base64');
+ const audioBytes = audio.toString/*('base64')*/;
 console.log('(ST3B)')
 const encoding = 'MP3';
 const sampleRateHertz = 8000;
