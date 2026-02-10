@@ -1,6 +1,7 @@
 import { Client, Users, Storage } from 'node-appwrite';
 import fs from 'fs';
 import speech from '@google-cloud/speech';
+process.env.GOOGLE_APPLICATION_CREDENTIALS = 'application_default_credentials.json';
  console.log('(ST0)');
 export default async ({ req, res, log, error }) => {
 console.log('(ST1)');
@@ -33,35 +34,21 @@ const speechRequest = {
 console.log('(ST5)');
 
 try{
- const name = 'abc123';
-  async function callGetConfig() {
-    // Construct request
-    const request = {
-      name,
-    };
-  }
-var request;
- 
- const response = await client.getConfig(request);
-    console.log(response);
- /*
+
 const [speechResponse] = await client.recognize(speechRequest);
  const transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
    .join('\n');
   console.log('(ST6)');
  console.log('Transcription: ', transcription);
- */
+ 
 console.log('(ST7)');
 } catch (error) {
   console.log('(ST20)');
   console.log(error);
 }
 
-  // The req object contains the request data
   if (req.path === "/ping") {
-    // Use res object to respond with text(), json(), or binary()
-    // Don't forget to return a response!
     return res.text("Pong");
   }
 
@@ -69,7 +56,7 @@ console.log('(ST7)');
     motto: "Build like a team of hundreds_",
     learn: "https://appwrite.io/docs",
     connect: "https://appwrite.io/discord",
-    //getInspired: transcription,
+    getInspired: transcription,
   });
 };
 
