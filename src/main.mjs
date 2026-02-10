@@ -16,8 +16,10 @@ const audio = await storage.getFile({
     bucketId: '69874b0a001ba4dd729c',
     fileId: '69874b28000b9953b96a'
 });
-console.log('(ST3)');
-const filename = 'xmas1.mp3';
+console.log('(ST3A)');
+console.log(audio);
+ const audioBytes = audio.toString('base64');
+console.log('(ST3B)')
 const encoding = 'MP3';
 const sampleRateHertz = 8000;
 const languageCode = 'en-GB';
