@@ -33,13 +33,13 @@ const speechRequest = {
 console.log('(ST5)');
 
 try{
- const name = 'abc123'
+ const name = 'abc123';
   async function callGetConfig() {
     // Construct request
     const request = {
       name,
     };
-
+  }
 
  
  const response = await client.getConfig(request);
