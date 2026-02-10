@@ -33,7 +33,7 @@ const speechRequest = {
 console.log('(ST5)');
 
 try{
- const response = await speechClient.getConfig(request);
+ const response = await client.getConfig(request);
     console.log(response);
  /*
 const [speechResponse] = await client.recognize(speechRequest);
