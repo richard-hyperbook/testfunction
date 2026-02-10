@@ -19,9 +19,9 @@ const audio = await storage.getFile({
 console.log('(ST3)');
 console.log(audio);
 console.log('(ST3B)')
-const encoding = 'MPEG';
-const sampleRateHertz = 16000;
-const languageCode = 'en-GB';
+const encoding = 'FLAC';
+const sampleRateHertz = 8000;
+const languageCode = 'en-US';
 const config = {
   encoding: encoding,
   sampleRateHertz: sampleRateHertz,
