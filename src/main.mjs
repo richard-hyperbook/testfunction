@@ -47,11 +47,11 @@ console.log('(ST7)');
   console.log('(ST20)');
   console.log(error);
 }
-
+/*
   if (req.path === "/ping") {
     return res.text("Pong");
   }
-/*
+
   return res.json({
     motto: "Build like a team of hundreds_",
     learn: "https://appwrite.io/docs",
