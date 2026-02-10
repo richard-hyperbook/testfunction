@@ -29,7 +29,7 @@ const config = {
 };``
 console.log('(ST4)');
 const speechRequest = {
- recognizer: 'projects/*/locations/*/recognizers/*',
+ recognizer: 'projects/*/locations/*/recognizers/_',
   config: config,
   //audio: audio,
 // uri: 'https://fra.cloud.appwrite.io/v1/storage/buckets/69874b0a001ba4dd729c/files/69874b28000b9953b96a/view?project=696ddda6001b28f2352e&mode=admin'
