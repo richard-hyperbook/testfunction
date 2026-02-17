@@ -60,6 +60,41 @@ const [speechResponse] = await client.recognize(speechRequest);
   console.log('(ST6)');
  console.log('Transcription: ', transcription);
  */
+
+
+
+// Imports the Google Cloud client library
+//const speechx = require('@google-cloud/speech');
+  const gcsUri = 'gs://cloud-samples-data/speech/brooklyn_bridge.raw';
+  const audiox = {
+    uri: gcsUri,
+  };
+ console.log('(ST90)');
+  const configx = {
+    encoding: 'LINEAR16',
+    sampleRateHertz: 16000,
+    languageCode: 'en-US',
+  };
+ console.log('(ST91)');
+  const requestx = {
+    audio: audiox,
+    config: configx,
+  };
+console.log('(ST92)');
+  // Detects speech in the audio file
+  const [responsex] = await client.recognize(requestx);
+ console.log('(ST93)'); 
+ const transcriptionx = responsex.results
+      .map(result => result.alternatives[0].transcript)
+      .join('\n');
+  console.log(`(ST94) Transcription: ${transcriptionx}`);
+
+
+
+
+
+
+ 
 console.log('(ST7)');
 } catch (error) {
   console.log('(ST20)');
