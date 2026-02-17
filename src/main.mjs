@@ -12,7 +12,7 @@ const appwriteClient = new Client()
     //.setKey(req.headers['x-appwrite-key'] ?? '');
 const storage = new Storage(appwriteClient);
 console.log('(ST2)');
-const audio = await storage.getFile({
+const audio = await storage.getFileDownload({
     bucketId: '69874b0a001ba4dd729c',
     fileId: '69874b28000b9953b96a'
 });
