@@ -22,18 +22,19 @@ console.log('(ST3B)')
 const encoding = 'MPEG';
 const sampleRateHertz = 8000;
 const languageCode = 'en-US';
-/*
+
  const parent = 'projects/nodal-listener-486609-k4/locations/global/recognizers/_';
  const request = {
       parent,
     };
 
-    const iterable = client.listRecognizers(request);
+    const iterable = client.getConfig(request);
     for await (const response of iterable) {
+console.log('(ST110)');
         console.log(response);
     }
 
-*/
+
 console.log('(ST3C)')
 const config = {
   encoding: encoding,
@@ -89,13 +90,6 @@ console.log('(ST92)');
     //  .join('\n');
  // console.log(`(ST94) Transcription: ${transcriptionx}`);
 
-
-
-const iterable = client.listRecognizersAsync(request);
-    for await (const response of iterable) {
-        console.log('(ST100)');
-        console.log(response);
-    }
 
 
  
