@@ -28,16 +28,17 @@ const languageCode = 'en-US';
       parent,
     };
 
-    const iterable = client.getConfig(request);
+ /*   const iterable = client.getConfig(request);
     for await (const response of iterable) {
 console.log('(ST110)');
         console.log(response);
     }
-
+*/
 
 console.log('(ST3C)')
 const config = {
-  encoding: encoding,
+//parent: parent,
+ encoding: encoding,
   sampleRateHertz: sampleRateHertz,
   languageCode: languageCode,
  recognizer: 'projects/nodal-listener-486609-k4/locations/global/recognizers/_',
@@ -72,6 +73,7 @@ const [speechResponse] = await client.recognize(speechRequest);
   };
  console.log('(ST90)');
   const configx = {
+   parent: parent,
     encoding: 'LINEAR16',
     sampleRateHertz: 16000,
     languageCode: 'en-US',
@@ -83,12 +85,12 @@ const [speechResponse] = await client.recognize(speechRequest);
   };
 console.log('(ST92)');
   // Detects speech in the audio file
- /*const [responsex]=*/ /*await*/ /*client.recognize(requestx);*/
+ const [responsex]= await client.recognize(requestx);
  console.log('(ST93A)'); 
-// const transcriptionx = responsex.results
-  //    .map(result => result.alternatives[0].transcript)
-    //  .join('\n');
- // console.log(`(ST94) Transcription: ${transcriptionx}`);
+ const transcriptionx = responsex.results
+    .map(result => result.alternatives[0].transcript)
+  .join('\n');
+ console.log(`(ST94) Transcription: ${transcriptionx}`);
 
 
 
