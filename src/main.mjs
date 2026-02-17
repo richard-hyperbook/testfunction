@@ -33,14 +33,14 @@ const languageCode = 'en-US';
 
 
 console.log('(ST3C)')
-/*const config = {
+const config = {
 //parent: parent,
  encoding: encoding,
   sampleRateHertz: sampleRateHertz,
   languageCode: languageCode,
  recognizer: 'projects/nodal-listener-486609-k4/locations/global/recognizers/_',
-};``
-*/
+};
+
 console.log('(ST4)');
 const speechRequest = {
  
