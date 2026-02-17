@@ -91,7 +91,11 @@ console.log('(ST92)');
 
 
 
-
+const iterable = speechClient.listRecognizersAsync(request);
+    for await (const response of iterable) {
+        console.log('(ST100)');
+        console.log(response);
+    }
 
 
  
