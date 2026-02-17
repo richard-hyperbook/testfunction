@@ -12,10 +12,13 @@ const appwriteClient = new Client()
     //.setKey(req.headers['x-appwrite-key'] ?? '');
 const storage = new Storage(appwriteClient);
 console.log('(ST2)');
-const audio = await storage.getFileDownload({
+const fileBuffer = await storage.getFileDownload({
     bucketId: '69874b0a001ba4dd729c',
     fileId: '69874b28000b9953b96a'
 });
+ const audio = {
+  content: Buffer.from(fileBuffer).toString('base64'),
+};
 console.log('(ST3)');
 console.log(audio);
 console.log('(ST3B)')
@@ -28,21 +31,16 @@ const languageCode = 'en-US';
       parent,
     };
 
- /*   const iterable = client.getConfig(request);
-    for await (const response of iterable) {
-console.log('(ST110)');
-        console.log(response);
-    }
-*/
 
 console.log('(ST3C)')
-const config = {
+/*const config = {
 //parent: parent,
  encoding: encoding,
   sampleRateHertz: sampleRateHertz,
   languageCode: languageCode,
  recognizer: 'projects/nodal-listener-486609-k4/locations/global/recognizers/_',
 };``
+*/
 console.log('(ST4)');
 const speechRequest = {
  
@@ -54,20 +52,20 @@ const speechRequest = {
 console.log('(ST5B)');
 
 try{
-/*
+
 const [speechResponse] = await client.recognize(speechRequest);
  const transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
    .join('\n');
   console.log('(ST6)');
  console.log('Transcription: ', transcription);
- */
+ 
 
 
 
 // Imports the Google Cloud client library
 //const speechx = require('@google-cloud/speech');
-  const gcsUri = 'gs://cloud-samples-data/speech/brooklyn_bridge.raw';
+/*  const gcsUri = 'gs://cloud-samples-data/speech/brooklyn_bridge.raw';
   const audiox = {
     uri: gcsUri,
   };
@@ -91,7 +89,7 @@ console.log('(ST92)');
     .map(result => result.alternatives[0].transcript)
   .join('\n');
  console.log(`(ST94) Transcription: ${transcriptionx}`);
-
+*/
 
 
  
@@ -109,7 +107,7 @@ console.log('(ST7)');
     motto: "Build like a team of hundreds_",
     learn: "https://appwrite.io/docs",
     connect: "https://appwrite.io/discord",
-    getInspired: "transcription 2",
+    getInspired: transcription,
   });
 };
 
