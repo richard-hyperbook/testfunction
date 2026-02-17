@@ -1,5 +1,5 @@
 import { Client, Users, Storage } from 'node-appwrite';
-import fs from 'fs';
+import fs from 'fs';    //xx
 import speech from '@google-cloud/speech';
 process.env.GOOGLE_APPLICATION_CREDENTIALS = './application_default_credentials.json';
  console.log('(ST0)');
