@@ -54,13 +54,13 @@ console.log('(ST5B)');
 
 try{
 
-const [speechResponse] = await client.recognize(speechRequest);
+/*const [speechResponse] = await client.recognize(speechRequest);
  const transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
    .join('\n');
   console.log('(ST6)');
  console.log('Transcription: ', transcription);
- 
+ */
 
 
 
@@ -110,7 +110,7 @@ console.log('(ST7)');
     motto: "Build like a team of hundreds_",
     learn: "https://appwrite.io/docs",
     connect: "https://appwrite.io/discord",
-    getInspired: transcription,
+    getInspired: 'transcription',
   });
 };
 
