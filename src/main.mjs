@@ -16,6 +16,7 @@ const fileBuffer = await storage.getFileDownload({
     bucketId: '69874b0a001ba4dd729c',
     fileId: '69874b28000b9953b96a'
 });
+ console.log('(ST200)File downloaded, size:', fileBuffer.byteLength);
  const audio = {
   content: Buffer.from(fileBuffer).toString('base64'),
 };
@@ -97,6 +98,8 @@ console.log('(ST7)');
 } catch (error) {
   console.log('(ST20)');
   console.log(error);
+  console.log(error.message);
+  console.log(error.stack);
 }
 
   if (req.path === "/ping") {
