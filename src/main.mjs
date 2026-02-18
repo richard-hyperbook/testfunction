@@ -109,7 +109,7 @@ console.log('(ST7)');
   return res.json({
     motto: "Build like a team of hundreds_",
     learn: "https://appwrite.io/docs",
-    connect: "https://appwrite.io/discord",
+    connect: fileBuffer.byteLength.toString(),
     getInspired: 'transcription',
   });
 };
