@@ -84,14 +84,14 @@ const [speechResponse] = await client.recognize(speechRequest);
   };
 console.log('(ST92)');
   // Detects speech in the audio file
- const [responsex]= await client.recognize(requestx);
+/* const [responsex]= await client.recognize(requestx);
  console.log('(ST93A)'); 
  const transcriptionx = responsex.results
     .map(result => result.alternatives[0].transcript)
   .join('\n');
  console.log(`(ST94) Transcription: ${transcriptionx}`);
 
-
+*/
 
  
 console.log('(ST7)');
