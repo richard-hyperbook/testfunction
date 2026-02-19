@@ -51,11 +51,11 @@ const speechRequest = {
  //uri: 'https://fra.cloud.appwrite.io/v1/storage/buckets/69874b0a001ba4dd729c/files/698b68e60016b91efcc5/view?project=696ddda6001b28f2352e&mode=admin'
 };
 console.log('(ST5B)');
-
+let transcription = '';
 try{
 
 const [speechResponse] = await client.recognize(speechRequest);
- const transcription = speechResponse.results
+ transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
    .join('\n');
   console.log('(ST6)');
