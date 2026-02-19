@@ -84,14 +84,14 @@ const [speechResponse] = await client.recognize(speechRequest);
   };
 console.log('(ST92)');
   // Detects speech in the audio file
-/* const [responsex]= await client.recognize(requestx);
+ const [responsex]= await client.recognize(requestx);
  console.log('(ST93A)'); 
  const transcriptionx = responsex.results
     .map(result => result.alternatives[0].transcript)
   .join('\n');
  console.log(`(ST94) Transcription: ${transcriptionx}`);
 
-*/
+
 
  
 console.log('(ST7)');
@@ -102,15 +102,8 @@ console.log('(ST7)');
   console.log(error.stack);
 }
 
-  if (req.path === "/ping") {
-    return res.text("Pong");
-  }
-
-  return res.json({
-    motto: "Build like a team of hundreds_",
-    learn: "https://appwrite.io/docs",
-    connect: fileBuffer.byteLength.toString(),
-    getInspired: 'transcription',
-  });
+ return 'RETURN'
+//  return res.json({  
+//    getInspired: 'transcription',
+//  });
 };
-
