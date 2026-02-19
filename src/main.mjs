@@ -21,8 +21,8 @@ const fileBuffer = await storage.getFileDownload({
   content: Buffer.from(fileBuffer).toString('base64'),
 };
 console.log('(ST3)');
-console.log(audio);
-console.log('(ST3B)')
+//console.log(audio);
+//console.log('(ST3B)')
 const encoding = 'MPEG';
 const sampleRateHertz = 8000;
 const languageCode = 'en-US';
@@ -54,13 +54,13 @@ console.log('(ST5B)');
 
 try{
 
-/*const [speechResponse] = await client.recognize(speechRequest);
+const [speechResponse] = await client.recognize(speechRequest);
  const transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
    .join('\n');
   console.log('(ST6)');
  console.log('Transcription: ', transcription);
- */
+ 
 
 
 
