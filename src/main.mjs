@@ -53,20 +53,20 @@ const speechRequest = {
 console.log('(ST5B)');
 let transcription = '';
 try{
-
+/*
 const [speechResponse] = await client.recognize(speechRequest);
  transcription = speechResponse.results
    .map(result => result.alternatives[0].transcript)
    .join('\n');
   console.log('(ST6)');
  console.log('Transcription: ', transcription);
- 
+ */
 
 
 
 // Imports the Google Cloud client library
 //const speechx = require('@google-cloud/speech');
-/*  const gcsUri = 'gs://cloud-samples-data/speech/brooklyn_bridge.raw';
+  const gcsUri = 'gs://cloud-samples-data/speech/brooklyn_bridge.raw';
   const audiox = {
     uri: gcsUri,
   };
@@ -90,7 +90,7 @@ console.log('(ST92)');
     .map(result => result.alternatives[0].transcript)
   .join('\n');
  console.log(`(ST94) Transcription: ${transcriptionx}`);
-*/
+
 
 
  
