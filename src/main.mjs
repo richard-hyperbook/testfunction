@@ -1,109 +1,56 @@
 import { Client, Users, Storage } from 'node-appwrite';
-import fs from 'fs';    //xx
+import fs from 'fs';
+import path from 'path';
 import speech from '@google-cloud/speech';
-process.env.GOOGLE_APPLICATION_CREDENTIALS = './application_default_credentials.json';
- console.log('(ST0)');
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 export default async ({ req, res, log, error }) => {
-console.log('(ST1)');
-const client = new speech.SpeechClient();
-const appwriteClient = new Client()
-.setEndpoint('https://fra.cloud.appwrite.io/v1')
-    .setProject('696ddda6001b28f2352e')
-    //.setKey(req.headers['x-appwrite-key'] ?? '');
-const storage = new Storage(appwriteClient);
-console.log('(ST2)');
-const fileBuffer = await storage.getFileDownload({
-    bucketId: '69874b0a001ba4dd729c',
-    fileId: '69874b28000b9953b96a'
-});
- console.log('(ST200)File downloaded, size:', fileBuffer.byteLength);
- const audio = {
-  content: Buffer.from(fileBuffer).toString('base64'),
-};
-console.log('(ST3)');
-//console.log(audio);
-//console.log('(ST3B)')
-const encoding = 'MPEG';
-const sampleRateHertz = 8000;
-const languageCode = 'en-US';
+  let transcription = '';
 
- const parent = 'projects/nodal-listener-486609-k4/locations/global/recognizers/_';
- const request = {
-      parent,
+  try {
+    // 1. Load credentials explicitly
+    const credentialsPath = path.join(__dirname, '../application_default_credentials.json');
+    const credentials = JSON.parse(fs.readFileSync(credentialsPath, 'utf8'));
+    
+    // 2. Use Beta Client (REQUIRED for MP3) with credentials
+    const client = new speech.v1p1beta1.SpeechClient({ credentials });
+    
+    const appwriteClient = new Client()
+      .setEndpoint('https://fra.cloud.appwrite.io/v1')
+      .setProject('696ddda6001b28f2352e');
+    
+    const storage = new Storage(appwriteClient);
+    
+    const fileBuffer = await storage.getFileDownload(
+      '69874b0a001ba4dd729c',
+      '69874b28000b9953b96a'
+    );
+    
+    const audio = {
+      content: Buffer.from(fileBuffer).toString('base64'),
     };
+    
+    const config = {
+      encoding: 'MP3',        // 3. Must be 'MP3'
+      sampleRateHertz: 8000,
+      languageCode: 'en-GB',
+    };
+    
+    const [speechResponse] = await client.recognize({ config, audio });
+    
+    transcription = speechResponse.results
+      .map(result => result.alternatives[0].transcript)
+      .join('\n');
+      
+  } catch (err) {
+    error(err.message);
+    return res.json({ error: err.message }, 500);
+  }
 
-
-console.log('(ST3C)')
-const config = {
-//parent: parent,
- encoding: encoding,
-  sampleRateHertz: sampleRateHertz,
-  languageCode: languageCode,
- recognizer: 'projects/nodal-listener-486609-k4/locations/global/recognizers/_',
-};
-
-console.log('(ST4)');
-const speechRequest = {
- 
-  config: config,
-  audio: audio,
-// uri: 'https://fra.cloud.appwrite.io/v1/storage/buckets/69874b0a001ba4dd729c/files/69874b28000b9953b96a/view?project=696ddda6001b28f2352e&mode=admin'
- //uri: 'https://fra.cloud.appwrite.io/v1/storage/buckets/69874b0a001ba4dd729c/files/698b68e60016b91efcc5/view?project=696ddda6001b28f2352e&mode=admin'
-};
-console.log('(ST5B)');
-let transcription = '';
-try{
-/*
-const [speechResponse] = await client.recognize(speechRequest);
- transcription = speechResponse.results
-   .map(result => result.alternatives[0].transcript)
-   .join('\n');
-  console.log('(ST6)');
- console.log('Transcription: ', transcription);
- */
-
-
-
-// Imports the Google Cloud client library
-//const speechx = require('@google-cloud/speech');
-  const gcsUri = 'gs://cloud-samples-data/speech/brooklyn_bridge.raw';
-  const audiox = {
-    uri: gcsUri,
-  };
- console.log('(ST90)');
-  const configx = {
-   parent: parent,
-    encoding: 'LINEAR16',
-    sampleRateHertz: 16000,
-    languageCode: 'en-US',
-  };
- console.log('(ST91)');
-  const requestx = {
-    audio: audiox,
-    config: configx,
-  };
-console.log('(ST92)');
-  // Detects speech in the audio file
- const [responsex]= await client.recognize(requestx);
- console.log('(ST93A)'); 
- const transcriptionx = responsex.results
-    .map(result => result.alternatives[0].transcript)
-  .join('\n');
- console.log(`(ST94) Transcription: ${transcriptionx}`);
-
-
-
- 
-console.log('(ST7)');
-} catch (error) {
-  console.log('(ST20)');
-  console.log(error);
-  console.log(error.message);
-  console.log(error.stack);
-}
-
- return 'RETURN'
-//  return res.json({  
-//    getInspired: 'transcription',
-//  });
+  return res.json({
+    transcription: transcription
+  });
 };
