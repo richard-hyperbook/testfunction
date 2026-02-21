@@ -52,7 +52,7 @@ export default async ({ req, res, log, error }) => {
 
   return res.json({
     transcription: transcription,
-    url: (req.url),                         // Full URL, for example: http://awesome.appwrite.io:8000/v1/hooks?limit=12&offset=50
+    url: (req.url),  
  
 
     
