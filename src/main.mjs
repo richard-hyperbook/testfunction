@@ -50,7 +50,12 @@ export default async ({ req, res, log, error }) => {
     return res.json({ error: err.message }, 500);
   }
 
+var q = JSON.parse(req.query);
+  var v = q.key1;
+  
   return res.json({
+    q:q,
+    v:v,
     transcription: transcription,
     body: (req.bodyText),                    
     method: (req.scheme),                      
