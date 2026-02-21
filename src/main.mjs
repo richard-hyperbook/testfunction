@@ -52,22 +52,31 @@ export default async ({ req, res, log, error }) => {
 
   return res.json({
     transcription: transcription,
-    url: (req.url),  
- 
+    body: (req.bodyText),                    
+    json: (JSON.stringify(req.bodyJson)),    
+    headers: (JSON.stringify(req.headers)),     
+    method: (req.scheme),                      
+    reMethod: (req.method),                      
+    url: (req.url),                         
+    hostname: (req.host),                        
+    port: (req.port),                        
+    path: (req.path),                        
+    query: (req.queryString),                 
+    parsed: (JSON.stringify(req.query))       
 
     
   });
 };
 /*
-    body: (req.bodyText),                    // Raw request body, contains request data
-    json: (JSON.stringify(req.bodyJson)),    // Object from parsed JSON request body, otherwise string
-    headers: (JSON.stringify(req.headers)),     // String key-value pairs of all request headers, keys are lowercase
-    method: (req.scheme),                      // Value of the x-forwarded-proto header, usually http or https
-    reMethod: (req.method),                      // Request method, such as GET, POST, PUT, DELETE, PATCH, etc.
-    url: (req.url),                         // Full URL, for example: http://awesome.appwrite.io:8000/v1/hooks?limit=12&offset=50
-    hostname: (req.host),                        // Hostname from the host header, such as awesome.appwrite.io
-    port: (req.port),                        // Port from the host header, for example 8000
-    path: (req.path),                        // Path part of URL, for example /v1/hooks
-    query: (req.queryString),                 // Raw query params string. For example "limit=12&offset=50"
-    parsed: (JSON.stringify(req.query)),       // Parsed query params. For example, req.query.limit
+    body: (req.bodyText),                    
+    json: (JSON.stringify(req.bodyJson)),    
+    headers: (JSON.stringify(req.headers)),     
+    method: (req.scheme),                      
+    reMethod: (req.method),                      
+    url: (req.url),                         
+    hostname: (req.host),                        
+    port: (req.port),                        
+    path: (req.path),                        
+    query: (req.queryString),                 
+    parsed: (JSON.stringify(req.query)),       
 */
