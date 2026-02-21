@@ -70,4 +70,4 @@ export default async ({ req, res, log, error }) => {
     path: (req.path),                        // Path part of URL, for example /v1/hooks
     query: (req.queryString),                 // Raw query params string. For example "limit=12&offset=50"
     parsed: (JSON.stringify(req.query)),       // Parsed query params. For example, req.query.limit
-*
+*/
