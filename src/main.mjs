@@ -51,7 +51,7 @@ export default async ({ req, res, log, error }) => {
   }
 
 var q = req.query;
- var v = q['key1'];
+ var v = q['key2'];
   
   return res.json({
     v:v,
