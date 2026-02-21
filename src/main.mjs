@@ -52,9 +52,9 @@ export default async ({ req, res, log, error }) => {
 
 var q = req.query;
  var v = q['key2'];
-  
+  var t = req.bodyText;
   return res.json({
-    v:v,
+    t:t,
     transcription: transcription,
     body: (req.bodyText),                    
     method: (req.scheme),                      
