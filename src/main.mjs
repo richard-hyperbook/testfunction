@@ -25,8 +25,8 @@ export default async ({ req, res, log, error }) => {
     const storage = new Storage(appwriteClient);
     
     const fileBuffer = await storage.getFileDownload(
-      '69874b0a001ba4dd729c',
-      '69874b28000b9953b96a'
+      '698c93a00006c743c31f',
+      req.bodyText
     );
     
     const audio = {
