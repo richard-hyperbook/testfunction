@@ -53,8 +53,6 @@ export default async ({ req, res, log, error }) => {
   return res.json({
     transcription: transcription,
     body: (req.bodyText),                    
-    json: (JSON.stringify(req.bodyJson)),    
-    headers: (JSON.stringify(req.headers)),     
     method: (req.scheme),                      
     reMethod: (req.method),                      
     url: (req.url),                         
@@ -62,7 +60,7 @@ export default async ({ req, res, log, error }) => {
     port: (req.port),                        
     path: (req.path),                        
     query: (req.queryString),                 
-    parsed: (JSON.stringify(req.query))       
+      
 
     
   });
