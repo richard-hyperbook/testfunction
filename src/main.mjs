@@ -49,12 +49,15 @@ export default async ({ req, res, log, error }) => {
     error(err.message);
     return res.json({ error: err.message }, 500);
   }
-
+var len =  Buffer.from(fileBuffer).toString('base64').length;
+  
 var q = req.query;
  var v = q['key2'];
   var t = req.bodyText;
   return res.json({
     t:t,
+    len:len,
+    reqBody:
     transcription: transcription,
     body: (req.bodyText),                    
     method: (req.scheme),                      
