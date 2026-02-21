@@ -60,7 +60,7 @@ export default async ({ req, res, log, error }) => {
     port: (req.port),                        
     path: (req.path),                        
     query: (req.queryString),  
-    parsed: (JSON.stringify(req.query)
+    parsed: (JSON.stringify(req.query))
       
 
     
