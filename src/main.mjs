@@ -56,8 +56,6 @@ var q = req.query;
   var t = req.bodyText;
   return res.json({
     t:t,
-
-    reqBody:
     transcription: transcription,
     body: (req.bodyText),                    
     method: (req.scheme),                      
