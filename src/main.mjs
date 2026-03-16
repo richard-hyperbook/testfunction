@@ -34,7 +34,7 @@ export default async ({ req, res, log, error }) => {
     };
     
     const config = {
-      encoding: 'WAV',        // 3. Must be 'MP3'
+      encoding: 'MP3',        // 3. Must be 'MP3'
       // sampleRateHertz: 8000,
       languageCode: 'en-GB',
     };
